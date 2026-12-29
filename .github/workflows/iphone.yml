@@ -1,0 +1,23 @@
+name: Sticky 72 iPhone
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ["ios/**", ".github/workflows/iphone.yml"]
+permissions:
+  contents: read
+jobs:
+  ios:
+    runs-on: macos-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: bash ios/build.sh
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Sticky72-iPhone
+          path: ios/Sticky72-unsigned.ipa
+          if-no-files-found: error
+          retention-days: 7
